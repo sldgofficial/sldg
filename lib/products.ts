@@ -36,7 +36,7 @@ export const products: Product[] = [
     shortDescription: 'Ad-free music, offline listening, and unlimited skips with full control over millions of songs on Spotify.',
     description:
       `
-With SpotifyPremium, your music experience becomes smoother, smarter, and completely personal.
+With Spotify Premium, your music experience becomes smoother, smarter, and completely personal.
 
 You get:
 
