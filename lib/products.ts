@@ -30,20 +30,29 @@ export const categories: ProductCategory[] = [
 export const products: Product[] = [
   {
     id: 'nova-ui-kit',
-    name: 'Nova UI Kit',
-    price: 49,
+    name: 'Spotify Premium (Individual) 1 Year',
+    price: 35.99,
     category: 'UI Kits',
-    shortDescription: 'A futuristic component library with 300+ glowing elements.',
+    shortDescription: 'Ad-free music, offline listening, and unlimited skips with full control over millions of songs on Spotify.',
     description:
-      'Nova is a complete dark-mode UI kit built for modern product teams. It ships with 300+ components, fully responsive layouts, and auto-layout Figma files that map cleanly to React. Designed around a neon accent system so your interfaces feel alive out of the box.',
-    image: '/products/ui-kit.png',
-    highlights: [
-      '300+ components & variants',
-      'Figma + React source files',
-      'Dark and light theme tokens',
-      'Lifetime free updates',
-    ],
-    fileInfo: 'Figma, .fig + React (TSX) · 184 MB',
+      `
+With SpotifyPremium, your music experience becomes smoother, smarter, and completely personal.
+
+You get:
+
+ 🎧 Full ad-free listening across music and podcasts  
+ ⏭️ Unlimited skips and on-demand playback  
+ 📥 Offline downloads for anywhere access  
+ 🔊 Enhanced audio quality for richer sound  
+ 🎯 Total control over your listening experience  
+
+---
+
+Upgrade today and turn every moment into a soundtrack built entirely around you.`,
+    image: '/products/spotify.jfif',
+    paypalLink: "https://www.paypal.com/ncp/payment/LJML9Q5TG49BW",
+    highlights: [],
+    fileInfo: '24/7 Support · Full Warranty',
   },
   {
     id: 'pulse-icon-pack',

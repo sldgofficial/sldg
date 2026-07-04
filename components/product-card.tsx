@@ -29,22 +29,30 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="text-balance text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
             <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
-          <span className="shrink-0 text-lg font-bold text-primary text-glow-cyan">
-            ${product.price}
-          </span>
+          <div className="flex flex-col items-end gap-1">
+  <span className="text-2xl font-bold tracking-tight text-primary text-glow-cyan">
+    ${product.price}
+  </span>
+
+  <span className="text-xs text-muted-foreground">
+    One-time purchase
+  </span>
+</div>
         </div>
 
         <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
           {product.shortDescription}
         </p>
 
-        <Link
-          href={`/products/${product.id}`}
-          className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground transition-all duration-300 group-hover:glow-cyan hover:scale-[1.02]"
-        >
-          Buy Now
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+       <a
+  href={product.paypalLink}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:scale-[1.02] hover:bg-red-500 hover:text-white hover:shadow-[0_0_12px_rgba(255,0,0,0.8),0_0_28px_rgba(255,0,0,0.5)] hover:animate-neon-flicker"
+>
+  Buy Now
+  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+</a>
       </div>
     </article>
   )

@@ -8,6 +8,7 @@ import { getProduct, products } from '@/lib/products'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { NeonButton } from '@/components/neon-button'
+import ReactMarkdown from 'react-markdown'
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }))
@@ -78,26 +79,57 @@ export default async function ProductDetailPage({
               </span>
             </div>
 
-            <p className="mt-6 text-pretty leading-relaxed text-muted-foreground">
-              {product.description}
-            </p>
+            <div className="mt-6 prose prose-invert max-w-none">
+  <ReactMarkdown
+    components={{
+      p: ({ children }) => (
+        <p className="mb-4 leading-relaxed text-muted-foreground">
+          {children}
+        </p>
+      ),
+      h3: ({ children }) => (
+        <h3 className="mt-6 mb-3 text-lg font-semibold text-foreground">
+          {children}
+        </h3>
+      ),
+      ul: ({ children }) => (
+        <ul className="mb-4 ml-5 list-disc space-y-2">
+          {children}
+        </ul>
+      ),
+      li: ({ children }) => (
+        <li className="text-sm text-muted-foreground">{children}</li>
+      ),
+      strong: ({ children }) => (
+        <strong className="font-semibold text-foreground">
+          {children}
+        </strong>
+      ),
+    }}
+  >
+    {product.description}
+  </ReactMarkdown>
+</div>
 
-            <ul className="mt-8 space-y-3">
-              {product.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                    <Check className="size-3" />
-                  </span>
-                  <span className="text-foreground/90">{item}</span>
-                </li>
-              ))}
-            </ul>
+            {product.highlights?.length > 0 && (
+  <div className="mt-8 grid gap-3 sm:grid-cols-2">
+    {product.highlights.map((item, index) => (
+      <div
+        key={index}
+        className="flex items-start gap-3 rounded-xl border border-border/60 bg-card/40 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
+      >
+        <span className="mt-1 size-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_rgba(0,255,255,0.6)]" />
+        <span className="text-sm text-foreground/90">{item}</span>
+      </div>
+    ))}
+  </div>
+)}
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <NeonButton href="#" className="flex-1">
-                <Download className="size-4" />
-                Buy Now — ${product.price}
-              </NeonButton>
+              <NeonButton href={product.paypalLink} variant="red" className="flex-1" target="_blank">
+  <Download className="size-4" />
+  Buy Now — ${product.price}
+</NeonButton>
               <NeonButton href="/products" variant="outline">
                 Keep browsing
               </NeonButton>
